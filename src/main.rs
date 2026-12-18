@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-//! Gestor de ventanas por espacios de trabajo con color.
+//! Matiz: gestor de ventanas por espacios de trabajo con color.
 //!
 //! Un solo hilo con bucle de mensajes Win32. El estado vive en `APP`; los procedimientos de ventana
 //! lo toman con `try_borrow_mut` y, si está ocupado (reentrada), reenvían el mensaje a la cola.
@@ -94,7 +94,7 @@ const CMD_RELOAD: usize = 302;
 const CMD_AUTOSTART: usize = 303;
 const CMD_EXIT: usize = 304;
 
-const MAIN_CLASS: &str = "GestorVentanas.Main";
+const MAIN_CLASS: &str = "Matiz.Main";
 
 static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
 static MAIN_HWND: AtomicIsize = AtomicIsize::new(0);
@@ -607,7 +607,7 @@ impl App {
     }
 
     fn tooltip(&self) -> String {
-        format!("Gestor de ventanas · {}", ui::label(self, self.current))
+        format!("Matiz · {}", ui::label(self, self.current))
     }
 
     fn panel_open(&self) -> bool {
@@ -1262,7 +1262,7 @@ impl App {
         } else {
             let msg = format!("Atajos ocupados por otra aplicación: {}", failed.join(", "));
             log(&msg);
-            unsafe { tray::notify(self.main, "Gestor de ventanas", &msg) };
+            unsafe { tray::notify(self.main, "Matiz", &msg) };
         }
     }
 
@@ -1989,7 +1989,7 @@ unsafe fn tray_menu() {
                     let (cfg, err) = config::load_config();
                     if let Some(e) = err {
                         log(&e);
-                        tray::notify(a.main, "Gestor de ventanas", &e);
+                        tray::notify(a.main, "Matiz", &e);
                     } else {
                         a.apply_config(cfg);
                         a.register_hotkeys();
@@ -2453,7 +2453,7 @@ unsafe extern "system" fn mouse_hook(code: i32, wp: WPARAM, lp: LPARAM) -> LRESU
 /// Sobre una tarjeta de la vista general.
 unsafe fn over_card(pt: POINT) -> bool {
     let h = WindowFromPoint(pt);
-    !h.is_null() && winutil::class_name(GetAncestor(h, GA_ROOT)) == "GestorVentanas.Tarjeta"
+    !h.is_null() && winutil::class_name(GetAncestor(h, GA_ROOT)) == "Matiz.Tarjeta"
 }
 
 unsafe fn over_panel(pt: POINT) -> bool {
@@ -2540,7 +2540,7 @@ unsafe fn register_class(name: &str, proc_: WNDPROC, inst: HINSTANCE, style: u32
 
 unsafe fn create(ex: u32, class: &str, style: u32, inst: HINSTANCE) -> HWND {
     let cls = wide(class);
-    let title = wide("Gestor de ventanas");
+    let title = wide("Matiz");
     CreateWindowExW(ex, cls.as_ptr(), title.as_ptr(), style, 0, 0, 0, 0, null_mut(), null_mut(), inst, null())
 }
 
@@ -2550,8 +2550,8 @@ fn main() {
         // Una sola instancia: si ya hay otra, se le pide que abra el panel.
         let profile = config::profile();
         let mutex_name = wide(&match &profile {
-            Some(p) => format!("Local\\GestorVentanas-{p}"),
-            None => "Local\\GestorVentanas".to_string(),
+            Some(p) => format!("Local\\Matiz-{p}"),
+            None => "Local\\Matiz".to_string(),
         });
         let _mutex = CreateMutexW(null(), 0, mutex_name.as_ptr());
         if GetLastError() == ERROR_ALREADY_EXISTS {
@@ -2568,16 +2568,16 @@ fn main() {
         let inst = GetModuleHandleW(null());
 
         register_class(MAIN_CLASS, Some(main_proc), inst, 0);
-        register_class("GestorVentanas.Overlay", Some(overlay_proc), inst, 0);
-        register_class("GestorVentanas.Panel", Some(panel_proc), inst, CS_DBLCLKS | CS_DROPSHADOW);
+        register_class("Matiz.Overlay", Some(overlay_proc), inst, 0);
+        register_class("Matiz.Panel", Some(panel_proc), inst, CS_DBLCLKS | CS_DROPSHADOW);
 
         let main = create(0, MAIN_CLASS, 0, inst);
         MAIN_HWND.store(main as isize, Ordering::Relaxed);
         let floating = WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED | WS_EX_NOACTIVATE;
-        let overlay = create(floating, "GestorVentanas.Overlay", WS_POPUP, inst);
-        let toast = create(floating | WS_EX_TRANSPARENT, "GestorVentanas.Overlay", WS_POPUP, inst);
+        let overlay = create(floating, "Matiz.Overlay", WS_POPUP, inst);
+        let toast = create(floating | WS_EX_TRANSPARENT, "Matiz.Overlay", WS_POPUP, inst);
         OVERLAY_HWND.store(overlay as isize, Ordering::Relaxed);
-        let panel_hwnd = create(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, "GestorVentanas.Panel", WS_POPUP, inst);
+        let panel_hwnd = create(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, "Matiz.Panel", WS_POPUP, inst);
         PANEL_HWND.store(panel_hwnd as isize, Ordering::Relaxed);
         let edit = CreateWindowExW(
             0,
@@ -2723,7 +2723,7 @@ fn main() {
             a.refresh();
             if let Some(e) = &cfg_err {
                 log(e);
-                tray::notify(a.main, "Gestor de ventanas", e);
+                tray::notify(a.main, "Matiz", e);
             }
         });
         log("arrancado");

@@ -97,7 +97,7 @@ pub unsafe fn remove(hwnd: HWND) {
 }
 
 const RUN_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-const RUN_VALUE: &str = "GestorVentanas";
+const RUN_VALUE: &str = "Matiz";
 
 pub fn autostart_enabled() -> bool {
     let (k, v) = (wide(RUN_KEY), wide(RUN_VALUE));

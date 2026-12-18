@@ -1,4 +1,4 @@
-//! Configuración (editable por el usuario) y estado (asignaciones vivas) en %APPDATA%\gestor-ventanas.
+//! Configuración (editable por el usuario) y estado (asignaciones vivas) en %APPDATA%\matiz.
 
 use serde::{Deserialize, Serialize};
 use std::fs;
@@ -134,8 +134,8 @@ pub fn profile() -> Option<String> {
 pub fn dir() -> PathBuf {
     let base = std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("."));
     let d = match profile() {
-        Some(p) => base.join(format!("gestor-ventanas-{p}")),
-        None => base.join("gestor-ventanas"),
+        Some(p) => base.join(format!("matiz-{p}")),
+        None => base.join("matiz"),
     };
     let _ = fs::create_dir_all(&d);
     d

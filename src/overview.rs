@@ -128,12 +128,12 @@ impl Overview {
             };
             RegisterClassExW(&wc);
         };
-        reg("GestorVentanas.Fondo", Some(backdrop_proc));
-        reg("GestorVentanas.Tarjeta", Some(card_proc));
-        let title = crate::wide("Gestor de ventanas");
+        reg("Matiz.Fondo", Some(backdrop_proc));
+        reg("Matiz.Tarjeta", Some(card_proc));
+        let title = crate::wide("Matiz");
         let backdrop = CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED,
-            crate::wide("GestorVentanas.Fondo").as_ptr(),
+            crate::wide("Matiz.Fondo").as_ptr(),
             title.as_ptr(),
             WS_POPUP,
             0,
@@ -150,7 +150,7 @@ impl Overview {
         for (i, c) in cards.iter_mut().enumerate() {
             *c = CreateWindowExW(
                 WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-                crate::wide("GestorVentanas.Tarjeta").as_ptr(),
+                crate::wide("Matiz.Tarjeta").as_ptr(),
                 title.as_ptr(),
                 WS_POPUP,
                 0,

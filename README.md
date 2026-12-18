@@ -1,4 +1,6 @@
-# Gestor de ventanas
+# Matiz
+
+*Gestor de ventanas por espacios de color para Windows 11.*
 
 Agrupa las ventanas de Windows 11 en espacios de trabajo con nombre y color (hasta 9). Empiezas con uno y abres más
 según los necesitas. Cambias de espacio en un segundo y ves
@@ -59,7 +61,7 @@ Si pasas con Alt+Tab o con el ratón a una ventana de otro espacio, ese espacio 
 
 ## Configuración
 
-`%APPDATA%\gestor-ventanas\config.json` (menú › Editar configuración, y después Recargar):
+`%APPDATA%\matiz\config.json` (menú › Editar configuración, y después Recargar):
 
 - `espacios`: nombre, color (`#RRGGBB`) y si está abierto (`activo`) cada uno.
 - `atajo_cambiar` / `atajo_mover`: modificadores (`Ctrl`, `Alt`, `Shift`, `Win`). No uses `Ctrl+Alt`: es AltGr en el
@@ -75,7 +77,7 @@ errores van a `registro.log`.
 ## Compilar
 
 ```
-cargo build --release   # target\release\gestor-ventanas.exe, ~270 KB, sin dependencias
+cargo build --release   # target\release\matiz.exe, ~270 KB, sin dependencias
 cargo test
 ```
 
@@ -117,5 +119,5 @@ una ventana separada se abren más pestañas, esa ventana se queda como está. S
 
 ## Desarrollo
 
-`GV_PERFIL=<nombre>` arranca una instancia aparte (datos en `%APPDATA%\gestor-ventanas-<nombre>`, sin icono en la bandeja,
+`GV_PERFIL=<nombre>` arranca una instancia aparte (datos en `%APPDATA%\matiz-<nombre>`, sin icono en la bandeja,
 sin atajos y sin recolocar ventanas nuevas) para probar la interfaz sin tocar los espacios de verdad.
