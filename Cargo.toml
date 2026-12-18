@@ -2,6 +2,7 @@
 name = "matiz"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 description = "Agrupa las ventanas de Windows en espacios de trabajo con color"
 
 [dependencies]

@@ -121,3 +121,7 @@ una ventana separada se abren más pestañas, esa ventana se queda como está. S
 
 `GV_PERFIL=<nombre>` arranca una instancia aparte (datos en `%APPDATA%\matiz-<nombre>`, sin icono en la bandeja,
 sin atajos y sin recolocar ventanas nuevas) para probar la interfaz sin tocar los espacios de verdad.
+
+## Licencia
+
+[MIT](LICENSE)
